@@ -1,33 +1,30 @@
 public class PalindromeCheckerApp {
 
     /**
-     * Application entry point for UC2.
+     * Application entry point for UC3.
      *
      * @param args Command-line arguments
      */
     public static void main(String[] args) {
 
         // Hardcoded input string
-        String input = "madam";
+        String input = "level";
 
-        // Assume it is palindrome initially
-        boolean isPalindrome = true;
+        // Variable to store reversed string
+        String reversed = "";
 
-        // Loop only till half of the string
-        for (int i = 0; i < input.length() / 2; i++) {
-
-            // Compare characters from both ends
-            if (input.charAt(i) != input.charAt(input.length() - 1 - i)) {
-                isPalindrome = false;
-                break;
-            }
+        // Reverse the string
+        for (int i = input.length() - 1; i >= 0; i--) {
+            reversed = reversed + input.charAt(i);
         }
 
-        // Display Result
+        // Display strings
         System.out.println("=================================");
-        System.out.println("Input String : " + input);
+        System.out.println("Original String : " + input);
+        System.out.println("Reversed String : " + reversed);
 
-        if (isPalindrome) {
+        // Compare original and reversed
+        if (input.equals(reversed)) {
             System.out.println("Result : It is a PALINDROME");
         } else {
             System.out.println("Result : Not a palindrome");
