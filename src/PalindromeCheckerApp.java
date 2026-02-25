@@ -1,35 +1,56 @@
+/**
+ * ================================================================
+ * MAIN CLASS - UseCase4PalindromeCheckerApp
+ * ================================================================
+ *
+ * Use Case 4: Character Array Based Validation
+ *
+ * Description:
+ * This class validates a palindrome by converting
+ * the string into a character array and comparing
+ * characters using the two-pointer technique.
+ *
+ * @author Developer
+ * @version 4.0
+ */
+
 public class PalindromeCheckerApp {
 
     /**
-     * Application entry point for UC3.
+     * Application entry point for UC4.
      *
      * @param args Command-line arguments
      */
     public static void main(String[] args) {
 
-        // Hardcoded input string
-        String input = "level";
+        // Declare and initialize input string
+        String input = "radar";
 
-        // Variable to store reversed string
-        String reversed = "";
+        // Convert string into character array
+        char[] chars = input.toCharArray();
 
-        // Reverse the string
-        for (int i = input.length() - 1; i >= 0; i--) {
-            reversed = reversed + input.charAt(i);
+        // Initialize pointers
+        int start = 0;
+        int end = chars.length - 1;
+
+        // Assume palindrome initially
+        boolean isPalindrome = true;
+
+        // Compare characters until pointers cross
+        while (start < end) {
+
+            if (chars[start] != chars[end]) {
+                isPalindrome = false;
+                break;
+            }
+
+            // Move pointers
+            start++;
+            end--;
         }
 
-        // Display strings
-        System.out.println("=================================");
-        System.out.println("Original String : " + input);
-        System.out.println("Reversed String : " + reversed);
-
-        // Compare original and reversed
-        if (input.equals(reversed)) {
-            System.out.println("Result : It is a PALINDROME");
-        } else {
-            System.out.println("Result : Not a palindrome");
-        }
-
-        System.out.println("=================================");
+        // Display result
+        System.out.println("Input : " + input);
+        System.out.println("Is Palindrome? : " + isPalindrome);
     }
 }
