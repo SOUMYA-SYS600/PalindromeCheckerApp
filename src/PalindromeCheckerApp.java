@@ -1,84 +1,65 @@
 /**
  * ================================================================
- * MAIN CLASS - UseCase12PalindromeCheckerApp
+ * MAIN CLASS - UseCase13PalindromeCheckerApp
  * ================================================================
  *
- * Use Case 12: Strategy Pattern for Palindrome Algorithms
+ * Use Case 13: Performance Comparison
  *
  * Description:
- * Demonstrates how different palindrome algorithms can be
- * selected dynamically using the Strategy Design Pattern.
+ * This class measures and compares the execution
+ * performance of palindrome validation algorithms.
+ *
+ * The application:
+ * - Uses a palindrome checking logic
+ * - Captures execution start and end time
+ * - Calculates total execution duration
+ * - Displays benchmarking results
  *
  * @author Developer
- * @version 12.0
+ * @version 13.0
  */
 
 public class PalindromeCheckerApp {
 
     /**
-     * Application entry point for UC12.
+     * Application entry point for UC13.
+     *
+     * @param args Command-line arguments
      */
     public static void main(String[] args) {
 
         // Input string
         String input = "level";
 
-        // Inject strategy
-        PalindromeStrategy strategy = new StackStrategy();
+        // Start time
+        long startTime = System.nanoTime();
 
-        // Execute selected algorithm
-        boolean result = strategy.check(input);
+        // Palindrome checking logic
+        boolean isPalindrome = true;
 
-        // Display result
-        System.out.println("Input : " + input);
-        System.out.println("Is Palindrome? : " + result);
-    }
-}
+        int start = 0;
+        int end = input.length() - 1;
 
+        while (start < end) {
 
-/**
- * ================================================================
- * INTERFACE - PalindromeStrategy
- * ================================================================
- *
- * Defines a contract for palindrome checking algorithms.
- */
-interface PalindromeStrategy {
-
-    boolean check(String input);
-}
-
-
-/**
- * ================================================================
- * CLASS - StackStrategy
- * ================================================================
- *
- * Stack-based implementation of PalindromeStrategy.
- */
-class StackStrategy implements PalindromeStrategy {
-
-    /**
-     * Implements palindrome validation using Stack.
-     */
-    public boolean check(String input) {
-
-        // Create stack
-        java.util.Stack<Character> stack = new java.util.Stack<>();
-
-        // Push characters to stack
-        for (char c : input.toCharArray()) {
-            stack.push(c);
-        }
-
-        // Compare characters
-        for (char c : input.toCharArray()) {
-
-            if (c != stack.pop()) {
-                return false;
+            if (input.charAt(start) != input.charAt(end)) {
+                isPalindrome = false;
+                break;
             }
+
+            start++;
+            end--;
         }
 
-        return true;
+        // End time
+        long endTime = System.nanoTime();
+
+        // Calculate execution time
+        long executionTime = endTime - startTime;
+
+        // Display results
+        System.out.println("Input : " + input);
+        System.out.println("Is Palindrome? : " + isPalindrome);
+        System.out.println("Execution Time : " + executionTime + " ns");
     }
 }
