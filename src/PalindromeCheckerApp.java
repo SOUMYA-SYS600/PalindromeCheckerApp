@@ -1,43 +1,33 @@
 /**
  * ================================================================
- * MAIN CLASS - UseCase11PalindromeCheckerApp
+ * MAIN CLASS - UseCase12PalindromeCheckerApp
  * ================================================================
  *
- * Use Case 11: Object-Oriented Palindrome Service
+ * Use Case 12: Strategy Pattern for Palindrome Algorithms
  *
  * Description:
- * This class demonstrates palindrome validation using
- * object-oriented design.
- *
- * The palindrome logic is encapsulated inside a
- * PalindromeService class.
- *
- * This improves:
- * - Reusability
- * - Readability
- * - Separation of concerns
+ * Demonstrates how different palindrome algorithms can be
+ * selected dynamically using the Strategy Design Pattern.
  *
  * @author Developer
- * @version 11.0
+ * @version 12.0
  */
 
 public class PalindromeCheckerApp {
 
     /**
-     * Application entry point for UC11.
-     *
-     * @param args Command-line arguments
+     * Application entry point for UC12.
      */
     public static void main(String[] args) {
 
         // Input string
-        String input = "racecar";
+        String input = "level";
 
-        // Create service object
-        PalindromeService service = new PalindromeService();
+        // Inject strategy
+        PalindromeStrategy strategy = new StackStrategy();
 
-        // Check palindrome
-        boolean result = service.checkPalindrome(input);
+        // Execute selected algorithm
+        boolean result = strategy.check(input);
 
         // Display result
         System.out.println("Input : " + input);
@@ -47,31 +37,46 @@ public class PalindromeCheckerApp {
 
 
 /**
- * Service class that contains palindrome logic.
+ * ================================================================
+ * INTERFACE - PalindromeStrategy
+ * ================================================================
+ *
+ * Defines a contract for palindrome checking algorithms.
  */
-class PalindromeService {
+interface PalindromeStrategy {
+
+    boolean check(String input);
+}
+
+
+/**
+ * ================================================================
+ * CLASS - StackStrategy
+ * ================================================================
+ *
+ * Stack-based implementation of PalindromeStrategy.
+ */
+class StackStrategy implements PalindromeStrategy {
 
     /**
-     * Checks whether the input string is a palindrome.
-     *
-     * @param input Input string
-     * @return true if palindrome, false otherwise
+     * Implements palindrome validation using Stack.
      */
-    public boolean checkPalindrome(String input) {
+    public boolean check(String input) {
 
-        // Initialize pointers
-        int start = 0;
-        int end = input.length() - 1;
+        // Create stack
+        java.util.Stack<Character> stack = new java.util.Stack<>();
 
-        // Compare characters moving inward
-        while (start < end) {
+        // Push characters to stack
+        for (char c : input.toCharArray()) {
+            stack.push(c);
+        }
 
-            if (input.charAt(start) != input.charAt(end)) {
+        // Compare characters
+        for (char c : input.toCharArray()) {
+
+            if (c != stack.pop()) {
                 return false;
             }
-
-            start++;
-            end--;
         }
 
         return true;
