@@ -1,51 +1,55 @@
 /**
  * ================================================================
- * MAIN CLASS - UseCase7PalindromeCheckerApp
+ * MAIN CLASS - UseCase8PalindromeCheckerApp
  * ================================================================
  *
- * Use Case 7: Deque Based Optimized Palindrome Checker
+ * Use Case 8: Linked List Based Palindrome Checker
  *
  * Description:
- * Validates a palindrome using a Deque (Double Ended Queue)
- * by comparing characters from both ends.
+ * This class checks whether a string is a palindrome
+ * using a LinkedList.
+ *
+ * Characters are added to the list and then compared
+ * by removing elements from both ends:
+ * - removeFirst()
+ * - removeLast()
  *
  * @author Developer
- * @version 7.0
+ * @version 8.0
  */
 
-import java.util.ArrayDeque;
-import java.util.Deque;
+import java.util.LinkedList;
 
 public class PalindromeCheckerApp {
 
     /**
-     * Application entry point for UC7.
+     * Application entry point for UC8.
      *
      * @param args Command-line arguments
      */
     public static void main(String[] args) {
 
         // Define input string
-        String input = "refer";
+        String input = "level";
 
-        // Create deque
-        Deque<Character> deque = new ArrayDeque<>();
+        // Create LinkedList to store characters
+        LinkedList<Character> list = new LinkedList<>();
 
-        // Add characters into deque
+        // Add each character to the list
         for (char c : input.toCharArray()) {
-            deque.add(c);
+            list.add(c);
         }
 
-        // Assume palindrome initially
+        // Flag to track palindrome state
         boolean isPalindrome = true;
 
-        // Compare from both ends
-        while (deque.size() > 1) {
+        // Compare until only one or zero elements remain
+        while (list.size() > 1) {
 
-            char front = deque.removeFirst();
-            char rear = deque.removeLast();
+            char first = list.removeFirst();
+            char last = list.removeLast();
 
-            if (front != rear) {
+            if (first != last) {
                 isPalindrome = false;
                 break;
             }
